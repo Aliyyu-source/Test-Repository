@@ -1,0 +1,40 @@
+Implement a Python program to manage library books and their authors. The program must store data in a relational SQL database, process entries using Object-Oriented Programming (OOP), and provide a Graphical User Interface (GUI) for viewing and adding information
+ 
+Part 1: Database (SQL)  Implementing Relations
+Design and implement two tables linked together with a relationship:
+Table Authors:
+id: Integer, Primary Key, and Autoincrement
+name: String (e.g., "J.K. Rowling")
+Table Books:
+id: Integer, Primary Key
+title: String (the name of the book)
+author_id: Integer, Foreign Key referencing Authors(id)
+Required SQL Query: Create a SELECT statement using an INNER JOIN to retrieve a list of books that includes the author's name from the related table
+ 
+Part 2: Software Logic (OOP)
+Implement a class structure utilizing the course's "four pillars":
+Abstract Base Class LibraryItem:
+Define it as an Abstract Base Class (ABC)
+Use Encapsulation: define properties (e.g., __title) as private
+Include an abstract method get_details() that subclasses must implement
+Subclass PhysicalBook:
+Inherit from the LibraryItem class
+Override the get_details() method to return a string containing the book's title and author
+Part 3: User Interface (Tkinter UI)
+Create a graphical interface with the following components:
+Main Window: Titled "Library Manager"
+Layout: Use the grid geometry manager to organize elements into rows and columns
+Functionality:
+Label and Entry: Fields for the user to input a new book title
+Button: A save button that inserts the new book into the database and updates the display
+Listbox or similar: Display the list of books and authors fetched from the database
+ 
+Grading Criteria
+SQL (30%): Correct implementation of the relational schema (Foreign Key) and a functional JOIN query
+OOP (40%): Proper use of abstraction, inheritance, and encapsulation as defined in the instructions
+UI (30%): A functional interface that uses the grid layout and correctly handles button click events
+ 
+Implementation Hint
+ 
+You may use the @dataclass decorator to simplify your data models
+Ensure your database operations are wrapped in try-except blocks to handle potential connection errors, similar to the file-handling examples in the material.

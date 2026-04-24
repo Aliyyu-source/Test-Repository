@@ -1,0 +1,2 @@
+class title
+def___init
